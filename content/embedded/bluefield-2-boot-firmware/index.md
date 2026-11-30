@@ -3,7 +3,7 @@ title: "BlueField-2 DPU"
 date: 2026-12-01T00:30:00+09:00
 tags: ["bluefield", "dpu", "smartnic", "secure boot", "uefi", "arm trusted firmware", "펌웨어"]
 target: "NVIDIA BlueField-2"
-cover: "img/system-connections.png"
+cover: "img/update-paths-bf3.png"
 toc: true
 ---
 

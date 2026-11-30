@@ -5,12 +5,12 @@
    ══════════════════════════════════════════════════════════════════ */
 
 :root {
-  --bg:        #ffffff;
-  --bg-soft:   #f6f6f6;   /* 코드 · 상자 */
-  --text:      #111111;
+  --bg:        #f9f8f6;
+  --bg-soft:   #f0efec;   /* 코드 · 상자 */
+  --text:      #1c1c1c;
   --text-2:    #555555;   /* 날짜 · 요약 · 캡션 */
   --text-3:    #8a8a8a;   /* 더 옅은 보조 */
-  --line:      #e3e3e3;   /* 구분선 */
+  --line:      #e0dfdb;   /* 구분선 */
   --line-2:    #bdbdbd;   /* 표 테두리 · 밑줄 */
   --mark:      #e6e6e6;   /* 검색 강조 */
 
@@ -104,15 +104,16 @@ main.wrap { padding-top: 2.5rem; }
 .index .count { font-family: var(--mono); font-size: .75rem; color: var(--text-3); }
 
 .list { list-style: none; padding: 0; margin: 0; }
-.item { display: grid; grid-template-columns: 6.2rem 1fr; gap: 0 1rem; padding: .55rem 0; align-items: baseline; }
+.item { display: grid; grid-template-columns: 6.2rem 1fr; gap: 0 1rem; padding: .9rem 0; align-items: baseline; }
+.item + .item { border-top: 1px solid var(--line); }
 .item time { font-family: var(--mono); font-size: .78rem; color: var(--text-3); white-space: nowrap; }
 .item-title { text-decoration: none; font-weight: 500; }
 .item-title:hover { text-decoration: underline; }
 .item-sub { margin: .1rem 0 0; color: var(--text-2); font-size: .875rem; line-height: 1.6; }
 .item-sub .where { color: var(--text-3); }
 .item .thumb { grid-column: 2; display: block; margin-top: .4rem; width: fit-content; }
-.thumb img { width: 160px; height: 107px; object-fit: cover; display: block; filter: grayscale(1); transition: filter .2s; }
-.thumb:hover img { filter: none; }
+.thumb img { width: 160px; height: 107px; object-fit: cover; display: block; transition: filter .2s; }
+.thumb:hover img { filter: grayscale(1); }
 @media (max-width: 30rem) {
   .item { grid-template-columns: 1fr; }
   .item .thumb { grid-column: 1; }
