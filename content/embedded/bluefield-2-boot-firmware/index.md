@@ -159,7 +159,7 @@ DOCA Flow 문서에도 같은 구분이 나온다. fast path는 패킷이 E-Swit
 
 이 모드에서는 카드를 ARM 코어나 BMC 연결로 관리해야 한다.
 
-## 읽은 문서
+## 참고문서
 
 [NVIDIA BlueField-2 Ethernet DPU User Guide](https://networking-docs.nvidia.com/bluefield2hw)
 
