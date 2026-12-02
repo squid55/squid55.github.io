@@ -1,5 +1,9 @@
 <header class="site-header">
   <div class="wrap header-row{{ if and .IsPage .Params.toc }} wide{{ end }}">
+    {{- /* 마스코트: 누르면 디스코드 소개(/join/)로 간다 */}}
+    <a class="mascot" href="{{ "/join/" | relURL }}" aria-label="memory bank 디스코드 소개" data-say="같이 공부할래?">
+      <img src="{{ "/mb.png" | relURL }}" width="30" height="30" alt="">
+    </a>
     <a class="brand" href="{{ "/" | relURL }}">{{ site.Title }}</a>
     {{- with site.Params.related }}
     <nav class="related" aria-label="관련 사이트">
@@ -19,3 +23,15 @@
     <ol id="search-results" class="search-results"></ol>
   </dialog>
 </header>
+<style>
+  .mascot { align-self: center; position: relative; display: inline-flex; line-height: 0; text-decoration: none; }
+  .mascot img { border-radius: 8px; transition: transform .15s ease; }
+  .mascot:hover img, .mascot:focus-visible img { transform: rotate(-8deg) scale(1.12); }
+  .mascot::after {
+    content: attr(data-say); position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%);
+    padding: .3rem .6rem; border: 1.5px solid #1a1a1a; border-radius: 10px; background: #fff; color: #1a1a1a;
+    font-size: .8rem; line-height: 1.2; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s ease; z-index: 5;
+  }
+  .mascot:hover::after, .mascot:focus-visible::after { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .mascot img { transition: none; } }
+</style>
