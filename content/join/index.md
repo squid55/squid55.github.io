@@ -75,9 +75,9 @@ type: page
 | bell | `#newsfeed` | 새 소식이 오면 울려요. |
 | cap | `#papers` | 학사모를 쓰고 CFP 마감을 챙겨요. |
 | link | `#links` | 링크 하나에 이유 한 줄을 붙여요. |
-| nvidia | `#nvidia` | 헤드셋을 절대 벗지 않아요. |
+| nvidia | `#nvidia` | 가죽 자켓을 절대 벗지 않아요. |
 | rockchip | `#rockchip` | 바위처럼 단단해요. 작은 보드마다 나타나요. |
-| qualcomm | `#qualcomm` | 작은 뿔에 불씨가 조금 있어요. |
+| qualcomm | `#qualcomm` | 작은 뿔에 불씨가 조금, 그리고 커다란 Q. |
 | eyenix | `#eyenix` | 눈이 하나고 깜빡이지 않아요. |
 | exynos | `#exynos` | 머리가 별에 가 있어요. |
 | nxp | `#nxp` | 주로 자동차 안에서 발견돼요. |
