@@ -11,6 +11,8 @@ type: page
 
 편하게 들어오세요: <https://discord.gg/EyDusRBrj4>
 
+남겨 둘 노트와 규칙은 저장소에 영어로 쌓고 있어요: <https://github.com/squid55/memory-bank>
+
 ## 어떤 곳인가요
 
 ![서버 구성](img/join-map.png)

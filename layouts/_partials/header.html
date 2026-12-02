@@ -24,14 +24,26 @@
   </dialog>
 </header>
 <style>
+  /* 말풍선 글씨: Gaegu Bold (OFL) 에서 쓰는 글자만 뽑은 것 */
+  @font-face { font-family: "mb-say"; src: url("{{ "/fonts/mb-say.woff2" | relURL }}") format("woff2"); font-display: swap; }
   .mascot { align-self: center; position: relative; display: inline-flex; line-height: 0; text-decoration: none; }
   .mascot img { border-radius: 8px; transition: transform .15s ease; }
   .mascot:hover img, .mascot:focus-visible img { transform: rotate(-8deg) scale(1.12); }
+  /* 말풍선은 캐릭터 아래로 띄운다 (옆에 두면 사이트 이름을 가린다) */
   .mascot::after {
-    content: attr(data-say); position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%);
-    padding: .3rem .6rem; border: 1.5px solid #1a1a1a; border-radius: 10px; background: #fff; color: #1a1a1a;
-    font-size: .8rem; line-height: 1.2; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s ease; z-index: 5;
+    content: attr(data-say); position: absolute; left: -4px; top: calc(100% + 12px);
+    padding: .5rem .8rem .45rem; border: 2px solid #1a1a1a; border-radius: 16px 13px 17px 12px / 13px 17px 12px 16px;
+    background: #fff; color: #1a1a1a; box-shadow: 2px 3px 0 #d9777a;
+    font-family: "mb-say", inherit; font-size: 1.25rem; line-height: 1; white-space: nowrap;
+    transform: rotate(-3deg) scale(.6); transform-origin: 18px -10px; opacity: 0; pointer-events: none;
+    transition: opacity .12s ease, transform .18s cubic-bezier(.3, 1.6, .5, 1); z-index: 5;
   }
-  .mascot:hover::after, .mascot:focus-visible::after { opacity: 1; }
-  @media (prefers-reduced-motion: reduce) { .mascot img { transition: none; } }
+  .mascot::before {            /* 말풍선 꼬리 */
+    content: ""; position: absolute; left: 10px; top: calc(100% + 5px); width: 12px; height: 12px;
+    background: #fff; border-left: 2px solid #1a1a1a; border-top: 2px solid #1a1a1a;
+    transform: rotate(45deg) scale(.6); opacity: 0; transition: opacity .12s ease; z-index: 6;
+  }
+  .mascot:hover::after, .mascot:focus-visible::after { opacity: 1; transform: rotate(-3deg) scale(1); }
+  .mascot:hover::before, .mascot:focus-visible::before { opacity: 1; transform: rotate(45deg) scale(1); }
+  @media (prefers-reduced-motion: reduce) { .mascot img, .mascot::after, .mascot::before { transition: none; } }
 </style>
