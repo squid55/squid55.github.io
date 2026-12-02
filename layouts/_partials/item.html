@@ -1,7 +1,7 @@
 {{/*
   목록 한 줄: 날짜 | 제목 — 요약.
   인자: page, date(보여줄 날짜, 기본 작성일), where(분류 표시 여부)
-  사진이 있는 글(cover)은 컬러 썸네일을 붙이고, 가리키면 흑백이 된다.
+  사진이 있는 글(cover)은 날짜 아래에 컬러 썸네일을 붙이고, 가리키면 흑백이 된다.
 */}}
 {{ $p := .page }}
 {{ $date := .date | default $p.Date }}
@@ -17,7 +17,7 @@
     {{ end }}
   </div>
   {{ with $p.Params.cover }}{{ with $p.Resources.Get . }}{{ if ne .MediaType.SubType "svg" }}
-    {{ $t := .Fill "320x214 Smart" }}
-    <a class="thumb" href="{{ $p.RelPermalink }}" tabindex="-1"><img src="{{ $t.RelPermalink }}" width="160" height="107" alt="" loading="lazy"></a>
+    {{ $t := .Fill "240x160 Smart" }}
+    <a class="thumb" href="{{ $p.RelPermalink }}" tabindex="-1"><img src="{{ $t.RelPermalink }}" width="120" height="80" alt="" loading="lazy"></a>
   {{ end }}{{ end }}{{ end }}
 </li>
