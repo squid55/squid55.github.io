@@ -11,7 +11,9 @@ type: page
 
 편하게 들어오세요: <https://discord.gg/EyDusRBrj4>
 
-남겨 둘 노트와 규칙은 저장소에 영어로 쌓고 있어요: <https://github.com/squid55/memory-bank>
+남겨 둘 노트와 규칙은 저장소에 쌓고 있어요: <https://github.com/squid55/memory-bank>
+
+![GitHub 저장소 squid55/memory-bank 의 파일 목록](img/repo.png "저장소. soc, subsystem, hardware, tools 폴더로 나뉘어 있어요")
 
 ## 어떤 곳인가요
 
@@ -32,6 +34,10 @@ type: page
 입문자도 환영해요. 잘 몰라도 괜찮아요. 들어와서 같이 배워 가면 돼요.
 
 예를 들어 `#kernel-cve`에는 리눅스 커널에서 버그를 찾은 뒤 CVE가 붙기까지의 과정을 단계별로 적어 두었어요. 용어부터 시작해서 문서 읽기, 공개된 CVE 하나 따라가 보기, 커널 빌드, 이미 고쳐진 버그 재현, 일반 패치 보내기 순서예요. 용어는 그림으로도 그려 두었어요.
+
+![bug, weakness, vulnerability 를 trust boundary 로 가르는 그림](img/cve-boundary.png "버그가 다 취약점은 아니에요. 경계를 넘느냐로 갈려요")
+
+![reproducer, poc, exploit 을 계단으로 그린 그림](img/cve-steps.png "reproducer, poc, exploit 은 계단처럼 단계가 달라요")
 
 들어오면 이 순서로 둘러보세요.
 
