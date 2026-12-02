@@ -67,6 +67,38 @@ type: page
 
 채널마다 한 명씩 살아요. 채널에 들어가면 고정 글에서 먼저 반겨 주고, 서버에 올리는 그림에도 나와서 한마디씩 해요. 블로그 맨 위의 mb를 누르면 언제든 이 페이지로 올 수 있어요.
 
+| 이름 | 사는 곳 | 한마디 |
+|---|---|---|
+| mb | `#rules` | 서버의 얼굴이에요. 규칙부터 읽으라고 해요. |
+| seed | `#getting-started` | 막 싹이 텄어요. 처음 온 사람을 맞아요. |
+| chat | `#general` | 무슨 얘기든 들어 줘요. |
+| bell | `#newsfeed` | 새 소식이 오면 울려요. |
+| cap | `#papers` | 학사모를 쓰고 CFP 마감을 챙겨요. |
+| link | `#links` | 링크 하나에 이유 한 줄을 붙여요. |
+| nvidia | `#nvidia` | 헤드셋을 절대 벗지 않아요. |
+| rockchip | `#rockchip` | 바위처럼 단단해요. 작은 보드마다 나타나요. |
+| qualcomm | `#qualcomm` | 작은 뿔에 불씨가 조금 있어요. |
+| eyenix | `#eyenix` | 눈이 하나고 깜빡이지 않아요. |
+| exynos | `#exynos` | 머리가 별에 가 있어요. |
+| nxp | `#nxp` | 주로 자동차 안에서 발견돼요. |
+| ambarella | `#ambarella` | 메인라인은 이제 시작인데 우산은 챙겨요. |
+| novatek | `#novatek` | 메인라인이 아직 없어도 웃어요. |
+| nordic | `#nordic` | MCU라서 리눅스 대신 Zephyr를 돌려요. |
+| boot | `#boot` | 누구보다 먼저 일어나요. 누구를 믿을지도 정해요. |
+| tree | `#devicetree` | 어느 노드가 어디에 왜 있는지 알아요. |
+| cam | `#v4l2` | 센서에서 유저 공간까지 한 프레임씩 봐요. |
+| slot | `#pcie` | 꽂았는데 안 잡히는 것들을 걱정해요. |
+| five | `#risc-v` | M 모드부터 차근차근 올라가요. |
+| bug | `#kernel-cve` | 버그가 CVE가 되는 길을 알아요. |
+| board | `#pcb` | 회로도와 전원 트리를 품고 있어요. |
+| box | `#enclosure` | 손에 잡히는 부분을 맡아요. |
+| therm | `#thermal` | 타기 전에 속도를 줄여요. 늘 땀을 흘려요. |
+| gear | `#build-system` | 두 번 빌드해도 똑같이 나오게 돌아요. |
+| ghost | `#emulation` | 실제로는 없는 하드웨어예요. |
+| fuzz | `#fuzzing` | 아무 바이트나 먹고 버그 리포트를 뱉어요. |
+| patch | `#patches` | 작게, 시험해서, 한 번에 하나만 붙여요. |
+| todo | `#todo` | 한 번에 한 칸씩 지워요. |
+
 ## 홍보 자료
 
 주변에 알리고 싶을 때 가져다 쓰세요. 학교 커뮤니티나 단톡방에 그대로 올려도 돼요.
