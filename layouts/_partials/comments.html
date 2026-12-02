@@ -1,0 +1,37 @@
+{{- /* 댓글: giscus. 글마다 저장소 Discussions 에 스레드가 하나 생긴다.
+       끄려면 front matter 에 comments: false. type: page 인 문서에는 붙지 않는다. */ -}}
+{{- if and (ne .Type "page") (ne .Params.comments false) }}
+<section class="comments" aria-label="댓글">
+  <h2 class="comments-title">댓글</h2>
+  <p class="comments-note">GitHub 계정으로 남길 수 있다. 틀린 곳이 있으면 알려 주면 고친다.</p>
+  <div class="giscus"></div>
+</section>
+<style>
+  .comments { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .comments-title { font-size: 1.05rem; margin: 0 0 .25rem; }
+  .comments-note { color: var(--text-3); font-size: .85rem; margin: 0 0 1.25rem; }
+</style>
+<script>
+  (() => {
+    const root = document.documentElement;
+    const theme = () => (root.dataset.theme ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark" ? "dark" : "light";
+    const s = document.createElement("script");
+    s.src = "https://giscus.app/client.js";
+    s.async = true; s.crossOrigin = "anonymous";
+    const opts = {
+      repo: "squid55/squid55.github.io", repoId: "R_kgDOUft1qw",
+      category: "Announcements", categoryId: "DIC_kwDOUft1q84DMehW",
+      mapping: "pathname", strict: "1", reactionsEnabled: "1", emitMetadata: "0",
+      inputPosition: "top", lang: "ko", loading: "lazy", theme: theme(),
+    };
+    for (const [k, v] of Object.entries(opts)) s.setAttribute("data-" + k.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase()), v);
+    document.currentScript.parentNode.insertBefore(s, document.currentScript);
+    /* 테마 단추를 누르면 댓글 칸도 따라 바뀐다 */
+    new MutationObserver(() => {
+      document.querySelector("iframe.giscus-frame")?.contentWindow?.postMessage(
+        { giscus: { setConfig: { theme: theme() } } }, "https://giscus.app");
+    }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  })();
+</script>
+{{- end }}

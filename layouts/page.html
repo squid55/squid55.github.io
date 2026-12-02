@@ -21,6 +21,7 @@
       {{ with $next }}<a class="next" href="{{ .RelPermalink }}"><span>다음</span>{{ .LinkTitle }}</a>{{ end }}
     </nav>
     {{ end }}
+    {{ partial "comments.html" . }}
   </article>
   {{ if and .Params.toc (ge (len .Fragments.Headings) 1) }}
     <aside class="toc" aria-label="목차">
