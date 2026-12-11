@@ -1,5 +1,5 @@
 ---
-title: "책상 위 보드 팜: 구성 계획과 배선, 구매 목록"
+title: "boardfarm setting"
 description: "보드 4대를 10인치 랙에 올리고 PoE 와 labgrid 로 묶는 계획"
 date: 2026-12-11
 cover: "img/02-slide-deployment-way.jpg"
