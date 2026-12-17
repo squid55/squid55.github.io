@@ -22,14 +22,14 @@ capitalizeListTitles = false   # 태그를 적은 그대로 (linux-media → Lin
   weight = 1
   # 따로 운영하는 위키형 노트(한국어). 이 블로그가 본체이고, 위키는 그 아래 딸린 항목별 노트다.
   [[languages.en.params.related]]
-    name = "IP camera notes (Korean)"
+    name = "ipcam.wiki"
     url = "https://squid55.github.io/ipcam-notes/"
 [languages.ko]
   locale = "ko-KR"
   label = "한국어"
   weight = 2
   [[languages.ko.params.related]]
-    name = "IP카메라"
+    name = "ipcam.wiki"
     url = "https://squid55.github.io/ipcam-notes/"
 
 # 대문 목록에 보여줄 글 수

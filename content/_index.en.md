@@ -21,3 +21,8 @@ One is in mainline. The other three are in `media-committers` `next` and not in 
 (checked 2026-12-18). How they got there:
 [three vivid patches](kernel/v4l2/vivid-patches-merged/index.md) and
 [the v4l2-ctrls fix](kernel/v4l2/v4l2-ctrls-array-alloc-error/index.md).
+
+Two more patches, for [rcar-isp](https://lore.kernel.org/all/20261202151718.694973-1-hyeonjunhong330@gmail.com/)
+and [rppx1](https://lore.kernel.org/all/20261202153137.701735-1-hyeonjunhong330@gmail.com/), are in
+review. I was asked for changes and am preparing a v2:
+[the first review I got](kernel/v4l2/rcar-isp-first-review/index.md).
