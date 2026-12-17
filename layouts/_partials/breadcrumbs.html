@@ -1,5 +1,5 @@
 {{ if not .IsHome }}
-<nav class="crumbs" aria-label="상위 문서">
+<nav class="crumbs" aria-label="{{ i18n "crumbs_aria" }}">
   {{- range $i, $a := .Ancestors.Reverse -}}
     {{- if not .IsHome -}}{{ if gt $i 1 }}<span aria-hidden="true">/</span>{{ end }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{- end -}}
   {{- end -}}

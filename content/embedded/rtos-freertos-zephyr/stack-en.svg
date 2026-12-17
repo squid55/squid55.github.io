@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg" width="760" height="470" viewBox="0 0 760 470">
+  <style>
+    .dg text { font-family: -apple-system, "Segoe UI", Arial, "Malgun Gothic", sans-serif; fill: var(--dg-text, #111); }
+    .dg .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .dg .t   { font-size: 12.5px; }
+    .dg .tb  { font-size: 13px; font-weight: 700; }
+    .dg .ts  { font-size: 11px; opacity: .8; }
+    .dg .box { fill: none; stroke: var(--dg-line, #555); stroke-width: 1; }
+    .dg .in  { fill: var(--dg-line, #555); fill-opacity: .10; stroke: var(--dg-line, #555); stroke-width: 1.4; }
+    .dg .out { fill: url(#hatch-s); stroke: var(--dg-line, #555); stroke-width: 1; stroke-dasharray: 4 3; }
+    .dg .hw  { fill: var(--dg-line, #555); fill-opacity: .28; stroke: var(--dg-line, #555); stroke-width: 1; }
+    .dg .br  { stroke: var(--dg-text, #111); stroke-width: 1; fill: none; }
+  </style>
+  <defs>
+    <pattern id="hatch-s" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="var(--dg-line, #555)" stroke-width="1" opacity=".45"/>
+    </pattern>
+  </defs>
+
+  <!-- (a) FreeRTOS : x 20..350 -->
+  <text class="tb" x="20" y="24">(a) FreeRTOS</text>
+
+  <rect class="box" x="20" y="40" width="330" height="44"/>
+  <text class="t" x="185" y="67" text-anchor="middle">Application</text>
+
+  <rect class="out" x="20" y="92" width="330" height="62"/>
+  <text class="t" x="185" y="116" text-anchor="middle">Drivers · networking · file systems</text>
+  <text class="ts" x="185" y="136" text-anchor="middle">outside the kernel repo. Vendor HAL or separate libraries</text>
+
+  <rect class="in" x="20" y="162" width="330" height="112"/>
+  <text class="t" x="185" y="184" text-anchor="middle">FreeRTOS kernel</text>
+  <text class="ts mono" x="185" y="206" text-anchor="middle">tasks.c  queue.c  list.c  timers.c</text>
+  <text class="ts mono" x="185" y="224" text-anchor="middle">event_groups.c  stream_buffer.c  croutine.c</text>
+  <text class="ts" x="185" y="250" text-anchor="middle">7 C files, 17,023 lines</text>
+
+  <rect class="in" x="20" y="282" width="210" height="62"/>
+  <text class="t" x="125" y="306" text-anchor="middle">Port layer</text>
+  <text class="ts mono" x="125" y="326" text-anchor="middle">portable/&lt;cc&gt;/&lt;CPU&gt;/port.c</text>
+
+  <rect class="in" x="238" y="282" width="112" height="62"/>
+  <text class="t" x="294" y="306" text-anchor="middle">Heap</text>
+  <text class="ts mono" x="294" y="326" text-anchor="middle">heap_1 ~ heap_5</text>
+
+  <rect class="hw" x="20" y="352" width="330" height="40"/>
+  <text class="t" x="185" y="377" text-anchor="middle">Hardware</text>
+
+  <!-- (b) Zephyr : x 410..740 -->
+  <text class="tb" x="410" y="24">(b) Zephyr</text>
+
+  <rect class="box" x="410" y="40" width="330" height="44"/>
+  <text class="t" x="575" y="67" text-anchor="middle">Application</text>
+
+  <rect class="in" x="410" y="92" width="330" height="62"/>
+  <text class="t" x="575" y="116" text-anchor="middle">Network · storage · device mgmt · power · security</text>
+  <text class="ts" x="575" y="136" text-anchor="middle">subsystems in the same repo</text>
+
+  <rect class="in" x="410" y="162" width="160" height="112"/>
+  <text class="t" x="490" y="184" text-anchor="middle">Kernel</text>
+  <text class="ts" x="490" y="206" text-anchor="middle">threads · preemption</text>
+  <text class="ts" x="490" y="224" text-anchor="middle">SMP · memory protection</text>
+  <text class="ts" x="490" y="250" text-anchor="middle">43 C files, 16,287 lines</text>
+
+  <rect class="in" x="578" y="162" width="162" height="112"/>
+  <text class="t" x="659" y="184" text-anchor="middle">Drivers</text>
+  <text class="ts" x="659" y="206" text-anchor="middle">103 folders by type</text>
+  <text class="ts" x="659" y="232" text-anchor="middle">devicetree bindings</text>
+  <text class="ts" x="659" y="250" text-anchor="middle">4,589</text>
+
+  <rect class="in" x="410" y="282" width="160" height="62"/>
+  <text class="t" x="490" y="306" text-anchor="middle">Architectures</text>
+  <text class="ts" x="490" y="326" text-anchor="middle">arm, riscv, x86, 13 in all</text>
+
+  <rect class="in" x="578" y="282" width="162" height="62"/>
+  <text class="t" x="659" y="306" text-anchor="middle">Board definitions</text>
+  <text class="ts" x="659" y="326" text-anchor="middle">1,173</text>
+
+  <rect class="hw" x="410" y="352" width="330" height="40"/>
+  <text class="t" x="575" y="377" text-anchor="middle">Hardware</text>
+
+  <!-- 범례 -->
+  <rect class="in" x="20" y="424" width="22" height="14"/>
+  <text class="ts" x="48" y="435">in the project repo</text>
+  <rect class="out" x="250" y="424" width="22" height="14"/>
+  <text class="ts" x="278" y="435">from outside the repo</text>
+  <rect class="box" x="460" y="424" width="22" height="14"/>
+  <text class="ts" x="488" y="435">what you write yourself</text>
+  <text class="ts" x="20" y="458">Line counts and totals were counted from sources downloaded in November 2026.</text>
+</svg>

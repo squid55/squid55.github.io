@@ -17,7 +17,7 @@
   });
 
   // ── 검색 ─────────────────────────────────────────────────────────
-  // /index.json 을 처음 열 때 한 번만 받는다. 글이 수백 개 수준이면 이걸로 충분하다.
+  // 언어별 index.json(영어 /index.json, 한국어 /ko/index.json)을 처음 열 때 한 번만 받는다. 글이 수백 개 수준이면 이걸로 충분하다.
   const dlg = document.getElementById("search");
   const input = document.getElementById("search-input");
   const out = document.getElementById("search-results");
@@ -37,8 +37,7 @@
     input.focus();
     if (!index) {
       try {
-        const base = document.querySelector('link[rel="canonical"]')?.href || location.href;
-        index = await (await fetch(new URL("/index.json", base))).json();
+        index = await (await fetch(dlg.dataset.index || "/index.json")).json();
       } catch { index = []; }
       run();
     }
@@ -65,7 +64,7 @@
       .slice(0, 20);
     out.innerHTML = hits.length
       ? hits.map(({ p }) => `<li><a href="${esc(p.u)}">${esc(p.t)}<small>${esc(p.s)} · ${p.d}</small><small>${snippet(p.c, terms[0])}</small></a></li>`).join("")
-      : '<li><a aria-disabled="true">결과 없음</a></li>';
+      : `<li><a aria-disabled="true">${esc(dlg.dataset.none || "No results")}</a></li>`;
   }
 
   document.getElementById("search-open")?.addEventListener("click", openSearch);
@@ -79,16 +78,19 @@
   dlg?.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 
   // ── 코드 복사 ────────────────────────────────────────────────────
+  // 버튼 문구는 언어별로 layouts/baseof.html 의 <body data-*> 에서 받는다.
+  const bd = document.body.dataset;
+  const T = { copy: bd.copy || "Copy", copied: bd.copied || "Copied", failed: bd.copyFailed || "Failed" };
   for (const block of document.querySelectorAll(".highlight")) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "icon-btn copy-btn";
-    btn.textContent = "복사";
+    btn.textContent = T.copy;
     btn.addEventListener("click", async () => {
       const code = block.querySelector("code")?.innerText ?? "";
-      try { await navigator.clipboard.writeText(code); btn.textContent = "복사됨"; }
-      catch { btn.textContent = "실패"; }
-      setTimeout(() => (btn.textContent = "복사"), 1500);
+      try { await navigator.clipboard.writeText(code); btn.textContent = T.copied; }
+      catch { btn.textContent = T.failed; }
+      setTimeout(() => (btn.textContent = T.copy), 1500);
     });
     block.appendChild(btn);
   }
@@ -156,17 +158,17 @@
       const a = more.querySelector("a[rel=next]");
       if (busy || !a) return;
       busy = true;
-      a.textContent = "불러오는 중…";
+      a.textContent = more.dataset.loading || "Loading…";
       try {
         const res = await fetch(a.href);
         if (!res.ok) throw new Error(res.status);
         const doc = new DOMParser().parseFromString(await res.text(), "text/html");
         doc.querySelectorAll("#post-list > li").forEach((li) => list.append(document.adoptNode(li)));
         const next = doc.querySelector("#more a[rel=next]");
-        if (next) { a.href = next.getAttribute("href"); a.textContent = "이전 글 더 보기"; }
+        if (next) { a.href = next.getAttribute("href"); a.textContent = more.dataset.older || "Older posts"; }
         else { io.disconnect(); more.remove(); }
       } catch {
-        a.textContent = "이전 글 더 보기";
+        a.textContent = more.dataset.older || "Older posts";
       }
       busy = false;
     };

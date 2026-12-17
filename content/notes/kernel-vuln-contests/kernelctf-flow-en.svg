@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg" width="760" height="330" viewBox="0 0 760 330">
+  <style>
+    .dg text { font-family: -apple-system, "Segoe UI", Arial, "Malgun Gothic", sans-serif; fill: var(--dg-text, #111); }
+    .dg .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .dg .t   { font-size: 12.5px; }
+    .dg .tb  { font-size: 13px; font-weight: 700; }
+    .dg .ts  { font-size: 11px; opacity: .8; }
+    .dg .box { fill: none; stroke: var(--dg-line, #555); stroke-width: 1; }
+    .dg .me  { fill: var(--dg-line, #555); fill-opacity: .10; stroke: var(--dg-line, #555); stroke-width: 1.4; }
+    .dg .up  { fill: url(#hatch-k); stroke: var(--dg-line, #555); stroke-width: 1; }
+    .dg .ar  { stroke: var(--dg-text, #111); stroke-width: 1.2; fill: none; }
+    .dg .ax  { stroke: var(--dg-line, #555); stroke-width: 1; fill: none; }
+  </style>
+  <defs>
+    <pattern id="hatch-k" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="var(--dg-line, #555)" stroke-width="1" opacity=".45"/>
+    </pattern>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--dg-text, #111)"/>
+    </marker>
+  </defs>
+
+  <text class="tb" x="20" y="24">kernelCTF flow</text>
+
+  <!-- Stage 1 -->
+  <text class="ts" x="20" y="62">Stage 1</text>
+  <rect class="me" x="80" y="78" width="120" height="62"/>
+  <text class="t" x="140" y="102" text-anchor="middle">Slot opens</text>
+  <text class="ts" x="140" y="121" text-anchor="middle">Monday 12:00 UTC</text>
+
+  <rect class="me" x="230" y="78" width="130" height="62"/>
+  <text class="t" x="295" y="102" text-anchor="middle">Run on eval server</text>
+  <text class="ts" x="295" y="121" text-anchor="middle">70%+ of 20 runs pass</text>
+
+  <rect class="me" x="390" y="78" width="110" height="62"/>
+  <text class="t" x="445" y="102" text-anchor="middle">Get the flag</text>
+  <text class="ts" x="445" y="121" text-anchor="middle">submit via form</text>
+
+  <rect class="box" x="530" y="78" width="110" height="62"/>
+  <text class="t" x="585" y="102" text-anchor="middle">Slot closes</text>
+  <text class="ts" x="585" y="121" text-anchor="middle">Friday 12:00 UTC</text>
+
+  <rect class="box" x="670" y="78" width="70" height="62"/>
+  <text class="t" x="705" y="102" text-anchor="middle">Highest</text>
+  <text class="t" x="705" y="120" text-anchor="middle">score</text>
+
+  <path class="ar" d="M200,109 L226,109" marker-end="url(#arr-k)"/>
+  <path class="ar" d="M360,109 L386,109" marker-end="url(#arr-k)"/>
+  <path class="ar" d="M500,109 L526,109" marker-end="url(#arr-k)"/>
+  <path class="ar" d="M640,109 L666,109" marker-end="url(#arr-k)"/>
+
+  <!-- Stage 2 -->
+  <text class="ts" x="20" y="182">Stage 2</text>
+  <rect class="me" x="80" y="198" width="150" height="62"/>
+  <text class="t" x="155" y="222" text-anchor="middle">Report to security team</text>
+  <text class="ts" x="155" y="241" text-anchor="middle">within 7 days of winning</text>
+
+  <rect class="up" x="260" y="198" width="130" height="62"/>
+  <text class="t" x="325" y="222" text-anchor="middle">Patch lands</text>
+  <text class="ts" x="325" y="241" text-anchor="middle">upstream kernel</text>
+
+  <rect class="me" x="420" y="198" width="130" height="62"/>
+  <text class="t" x="485" y="222" text-anchor="middle">Stage 2 form</text>
+  <text class="ts" x="485" y="241" text-anchor="middle">within 7 days of patch</text>
+
+  <rect class="me" x="580" y="198" width="160" height="62"/>
+  <text class="t" x="660" y="222" text-anchor="middle">Publish exploit</text>
+  <text class="ts" x="660" y="241" text-anchor="middle">90 days from patch commit</text>
+
+  <path class="ar" d="M705,140 C705,170 155,165 155,194" marker-end="url(#arr-k)"/>
+  <path class="ar" d="M230,229 L256,229" marker-end="url(#arr-k)"/>
+  <path class="ar" d="M390,229 L416,229" marker-end="url(#arr-k)"/>
+  <path class="ar" d="M550,229 L576,229" marker-end="url(#arr-k)"/>
+
+  <!-- Legend -->
+  <rect class="me" x="20" y="292" width="22" height="14"/>
+  <text class="ts" x="48" y="303">Participant's step</text>
+  <rect class="up" x="170" y="292" width="22" height="14"/>
+  <text class="ts" x="198" y="303">On the kernel developers' side</text>
+  <text class="ts" x="420" y="303">Per the rules in effect from September 4, 2026</text>
+</svg>

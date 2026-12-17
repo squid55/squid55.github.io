@@ -1,7 +1,6 @@
 baseURL = "https://squid55.github.io/"
 title = "memory bank"
-locale = "ko-KR"
-defaultContentLanguage = "ko"
+defaultContentLanguage = "en"   # 영어가 기본(주소 뿌리). 한국어는 /ko/ 아래
 hasCJKLanguage = true          # 한글 글자 수 · 읽기 시간 계산을 CJK 기준으로
 enableGitInfo = true           # 최종 수정일을 git log 에서 읽는다 (CI 는 fetch-depth: 0 필요)
 enableRobotsTXT = true
@@ -14,8 +13,22 @@ capitalizeListTitles = false   # 태그를 적은 그대로 (linux-media → Lin
   author = "squid55"
   github = "https://github.com/squid55"
   repo = "https://github.com/squid55/squid55.github.io"
-  # 따로 운영하는 위키형 노트. 이 블로그가 본체이고, 위키는 그 아래 딸린 항목별 노트다.
-  [[params.related]]
+
+# 언어. 글은 index.en.md / index.ko.md 한 쌍으로 둔다. 영어판이 없는 글은 영어 사이트에 나오지 않는다.
+# 화면 문구는 i18n/en.toml · i18n/ko.toml 에 있다.
+[languages.en]
+  locale = "en-US"
+  label = "English"
+  weight = 1
+  # 따로 운영하는 위키형 노트(한국어). 이 블로그가 본체이고, 위키는 그 아래 딸린 항목별 노트다.
+  [[languages.en.params.related]]
+    name = "IP camera notes (Korean)"
+    url = "https://squid55.github.io/ipcam-notes/"
+[languages.ko]
+  locale = "ko-KR"
+  label = "한국어"
+  weight = 2
+  [[languages.ko.params.related]]
     name = "IP카메라"
     url = "https://squid55.github.io/ipcam-notes/"
 

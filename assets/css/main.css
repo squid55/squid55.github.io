@@ -78,12 +78,20 @@ kbd { border: 1px solid var(--line-2); border-radius: 3px; padding: 0 .3em; font
   font: inherit; font-size: .85rem; cursor: pointer;
 }
 .icon-btn:hover { color: var(--text); }
+/* 언어 전환은 링크지만 옆의 버튼들과 같은 모양으로 */
+a.icon-btn { text-decoration: none; }
+.lang-btn { border-left: 1px solid var(--line); padding-left: .6rem; margin-left: .25rem; }
 .site-footer { margin-top: 5rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); font-size: .8rem; color: var(--text-3); }
 .site-footer p { margin: .2rem 0; }
 .site-footer a { color: var(--text-2); }
 
 /* ── 대문 · 목록 ──────────────────────────────────────────────────── */
 main.wrap { padding-top: 2.5rem; }
+/* 대문 소개글. 본문 글보다 여백을 줄여 목록 위에 짧게 얹는다 */
+.intro { margin-bottom: 1rem; }
+.intro > :first-child { margin-top: 0; }
+.intro h2 { font-size: 1.05rem; margin: 2rem 0 .5rem; }
+.intro table { font-size: .85rem; }
 
 .section-title {
   font-size: .78rem; font-weight: 600; letter-spacing: .04em;
@@ -104,18 +112,18 @@ main.wrap { padding-top: 2.5rem; }
 .index .count { font-family: var(--mono); font-size: .75rem; color: var(--text-3); }
 
 .list { list-style: none; padding: 0; margin: 0; }
-.item { display: grid; grid-template-columns: 6.2rem 1fr; gap: 0 1rem; padding: .55rem 0; align-items: baseline; }
+.item { display: grid; grid-template-columns: 6.2rem 1fr auto; gap: 0 1rem; padding: .55rem 0; align-items: baseline; }
 .item time { font-family: var(--mono); font-size: .78rem; color: var(--text-3); white-space: nowrap; }
 .item-title { text-decoration: none; font-weight: 500; }
 .item-title:hover { text-decoration: underline; }
 .item-sub { margin: .1rem 0 0; color: var(--text-2); font-size: .875rem; line-height: 1.6; }
 .item-sub .where { color: var(--text-3); }
-.item .thumb { grid-column: 2; display: block; margin-top: .4rem; width: fit-content; }
-.thumb img { width: 160px; height: 107px; object-fit: cover; display: block; filter: grayscale(1); transition: filter .2s; }
-.thumb:hover img { filter: none; }
+/* 썸네일은 글 오른쪽 끝에 세로 가운데로 둔다. 글자 줄이 썸네일 때문에 벌어지지 않게 */
+.item .thumb { grid-column: 3; grid-row: 1; align-self: center; display: block; width: fit-content; }
+.thumb img { width: 96px; height: 64px; object-fit: cover; display: block; }
 @media (max-width: 30rem) {
   .item { grid-template-columns: 1fr; }
-  .item .thumb { grid-column: 1; }
+  .item .thumb { grid-column: 1; grid-row: auto; margin-top: .4rem; }
 }
 
 .more { margin: 2rem 0 0; font-size: .9rem; color: var(--text-3); }

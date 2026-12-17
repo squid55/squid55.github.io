@@ -84,6 +84,7 @@ NTFS는 리눅스에 있긴 했지만 관리되지 않는 상태로 방치돼 �
 회사를 나와 독립 취약점 연구자로 활동 중이고, 커널 개발자 모임에서 4년째 발표하고 있다고 했다.
 자기소개 슬라이드에 적힌 것만 옮기면 Pwnie Awards 2025·2026 수상, Pwn2Own Berlin 2025·2026의
 Red Hat Linux LPE 부문 우승, Google kernelCTF와 kvmCTF 우승이 있다.
+네 가지가 각각 무엇인지는 [커널 취약점을 겨루는 네 무대](../../notes/kernel-vuln-contests/index.md) 에 따로 정리했다.
 이 발표에서 다룬 취약점 중 여러 개가 본인이 직접 찾아 보고하고 패치한 것이다.
 
 ![2026년 주요 사건 타임라인 — 4월 CopyFail, 5월 Dirty Frag, 6~7월 KVM Escape, 8월 Safe RET](img/security-timeline.jpg "Kernel Security Report, 김현우")

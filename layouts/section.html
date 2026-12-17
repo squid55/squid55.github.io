@@ -18,7 +18,7 @@
 {{ end }}
 
 {{ with .RegularPages }}
-  {{ if $.Sections }}<h2 class="section-title">그 밖의 글</h2>{{ end }}
+  {{ if $.Sections }}<h2 class="section-title">{{ i18n "other_posts" }}</h2>{{ end }}
   {{ $pages := . }}
   {{ if eq $.Params.order "weight" }}{{ $pages = $pages.ByWeight }}{{ else }}{{ $pages = $pages.ByDate.Reverse }}{{ end }}
   <ul class="list">{{ range $pages }}{{ partial "item.html" (dict "page" .) }}{{ end }}</ul>

@@ -6,14 +6,19 @@
   스크립트가 없으면 아래 「이전 글」 링크로 넘어간다.
 */}}
 {{ $pager := .Paginate (where site.RegularPages "Type" "!=" "page").ByDate.Reverse site.Params.home.recent }}
+{{/* 대문 소개글: content/_index.<언어>.md 의 본문. 첫 쪽에만 보인다. 본문이 없으면 목록만 나온다 */}}
+{{ if and .Content (eq $pager.PageNumber 1) }}
+<div class="prose intro">{{ .Content }}</div>
+<h2 class="section-title">{{ i18n "writing" }}</h2>
+{{ end }}
 <ul class="list" id="post-list">
   {{ range $pager.Pages }}
     {{ partial "item.html" (dict "page" .) }}
   {{ end }}
 </ul>
 {{ with $pager.Next }}
-<nav class="more" id="more" aria-label="이전 글">
-  <a href="{{ .URL }}" rel="next">이전 글 더 보기</a>
+<nav class="more" id="more" aria-label="{{ i18n "older" }}" data-older="{{ i18n "older" }}" data-loading="{{ i18n "loading" }}">
+  <a href="{{ .URL }}" rel="next">{{ i18n "older" }}</a>
 </nav>
 {{ end }}
 {{ end }}

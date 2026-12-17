@@ -5,7 +5,7 @@
     {{< note >}}일반 참고{{< /note >}}
 */}}
 {{ $kind := .Get 0 | default "info" }}
-{{ $label := index (dict "measured" "실측" "warn" "주의" "info" "참고" "todo" "확인하지 못했다") $kind | default $kind }}
+{{ $label := i18n (printf "note_%s" $kind) | default $kind }}
 <aside class="callout {{ $kind }}">
   <p class="callout-label">{{ $label }}</p>
   {{ .Inner | .Page.RenderString (dict "display" "block") }}

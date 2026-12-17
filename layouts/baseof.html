@@ -6,6 +6,9 @@
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary | plainify | truncate 150 }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
   <link rel="canonical" href="{{ .Permalink }}">
+  {{- /* 언어판끼리 서로 가리킨다. 검색엔진이 영어권에는 영어판을, 한국어권에는 한국어판을 보여주게 */}}
+  {{ if .IsTranslated }}{{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+  {{ end }}<link rel="alternate" hreflang="x-default" href="{{ (index .AllTranslations 0).Permalink }}">{{ end }}
   {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
   {{ partial "opengraph.html" . }}
   <script>
@@ -16,7 +19,7 @@
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111'/><rect x='24' y='64' width='52' height='10' fill='%23fff'/></svg>">
 </head>
-<body>
+<body data-copy="{{ i18n "copy" }}" data-copied="{{ i18n "copied" }}" data-copy-failed="{{ i18n "copy_failed" }}">
   {{ partial "header.html" . }}
   <main class="wrap{{ if and .IsPage .Params.toc }} wide{{ end }}">
     {{ block "main" . }}{{ end }}

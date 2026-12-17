@@ -16,15 +16,15 @@
     {{ if eq .CurrentSection.Params.order "weight" }}{{ $pages = $pages.ByWeight }}{{ else }}{{ $pages = $pages.ByDate }}{{ end }}
     {{ $prev := $pages.Prev . }}{{ $next := $pages.Next . }}
     {{ if or $prev $next }}
-    <nav class="pager" aria-label="같은 분류의 이전·다음 글">
-      {{ with $prev }}<a class="prev" href="{{ .RelPermalink }}"><span>이전</span>{{ .LinkTitle }}</a>{{ end }}
-      {{ with $next }}<a class="next" href="{{ .RelPermalink }}"><span>다음</span>{{ .LinkTitle }}</a>{{ end }}
+    <nav class="pager" aria-label="{{ i18n "pager_aria" }}">
+      {{ with $prev }}<a class="prev" href="{{ .RelPermalink }}"><span>{{ i18n "prev" }}</span>{{ .LinkTitle }}</a>{{ end }}
+      {{ with $next }}<a class="next" href="{{ .RelPermalink }}"><span>{{ i18n "next" }}</span>{{ .LinkTitle }}</a>{{ end }}
     </nav>
     {{ end }}
   </article>
   {{ if and .Params.toc (ge (len .Fragments.Headings) 1) }}
-    <aside class="toc" aria-label="목차">
-      <p class="box-title">목차</p>
+    <aside class="toc" aria-label="{{ i18n "toc" }}">
+      <p class="box-title">{{ i18n "toc" }}</p>
       {{ .TableOfContents }}
     </aside>
   {{ end }}
