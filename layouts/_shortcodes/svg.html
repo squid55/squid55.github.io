@@ -5,7 +5,12 @@
 */}}
 {{ $r := .Page.Resources.Get (.Get "src") | default (resources.Get (.Get "src")) }}
 {{ if not $r }}{{ errorf "svg: %q 를 찾지 못했다 (%s)" (.Get "src") .Page.File.Path }}{{ end }}
-<figure class="diagram{{ if .Get "wide" }} wide{{ end }}">
+{{- /* 가로로 긴 그림(가로/세로 > 1.6)은 좁은 화면에서 줄이지 않고 옆으로 스크롤시킨다 (main.css .diagram.landscape) */ -}}
+{{- $land := false }}
+{{- with findRESubmatch `viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)` $r.Content 1 }}
+  {{- $m := index . 0 }}{{ if gt (div (float (index $m 1)) (float (index $m 2))) 1.6 }}{{ $land = true }}{{ end }}
+{{- end }}
+<figure class="diagram{{ if .Get "wide" }} wide{{ end }}{{ if $land }} landscape{{ end }}">
   {{ $r.Content | replaceRE `<\?xml[^>]*\?>` "" | safeHTML }}
   {{ with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
 </figure>
