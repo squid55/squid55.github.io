@@ -70,6 +70,14 @@ kbd { border: 1px solid var(--line-2); border-radius: 3px; padding: 0 .3em; font
 .header-row { display: flex; align-items: baseline; gap: .5rem 1.25rem; padding-block: 1.1rem; flex-wrap: wrap; }
 .brand { font-weight: 700; text-decoration: none; letter-spacing: -.01em; flex: 1; }
 .tools { display: flex; gap: .25rem; }
+/* 사이트 이름 · 위키 링크는 줄어들거나 줄바꿈되지 않게. 안 그러면 좁은 화면(아이폰 Safari 의 넓은 한글 글꼴)에서
+   버튼 줄이 같은 행에 끼어들어 「memory bank」가 한 글자씩 세로로 쪼개진다 */
+.brand, .related a, .icon-btn { white-space: nowrap; overflow-wrap: normal; }
+.brand { min-width: max-content; }
+@media (max-width: 40rem) {
+  .tools { flex-basis: 100%; margin-left: -.35rem; }   /* 버튼 줄은 항상 아랫줄로 */
+  .related { border-right: 0; padding-right: 0; }
+}
 .related { display: flex; gap: .75rem; padding-right: .5rem; border-right: 1px solid var(--line); }
 /* 옛날 웹의 기본 링크 모양: 파란 밑줄, 다녀오면 보라, 누르는 동안 빨강 */
 .related a { color: #0000ee; font-family: "Times New Roman", Times, serif; font-size: 1rem; text-decoration: underline; padding: .1rem .35rem; }
