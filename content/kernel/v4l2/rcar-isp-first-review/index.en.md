@@ -1,6 +1,6 @@
 ---
 title: "The first review on my rcar-isp patches"
-description: "Two patch submissions, and the twelve mails exchanged with the maintainer over two hours"
+description: "Two patch submissions, and the twelve mails exchanged with the maintainer over five hours"
 date: 2026-12-03
 tags: [linux-media, rcar-isp, rppx1, patch, review, git-send-email]
 cover: "img/a-thread.jpg"
@@ -9,8 +9,8 @@ toc: true
 ---
 
 At midnight on December 3 I sent two patch submissions to linux-media. An hour later replies
-started arriving from Niklas Söderlund, who wrote the driver, and over two hours I received
-seven mails and sent five. This is the first time I have been asked for changes and had to
+started arriving from Niklas Söderlund, who wrote the driver, and over five hours I received
+seven mails and sent five. After that I have to spend my time on solving my own problems. This is the first time I have been asked for changes and had to
 prepare a v2. I was at it for a long time and it was hard.
 
 I found both bugs with the help of an LLM (Claude). I have no R-Car board, so I only
@@ -120,6 +120,8 @@ into the helper. I wrote that I have exams and will start in two weeks.
 | rppx1 copy | Withdrawn. To be redone as a helper series |
 
 Nothing has been merged yet.
+
+v2 and what came after are continued in [the second review](../rcar-isp-second-review/index.md).
 
 ## Links
 

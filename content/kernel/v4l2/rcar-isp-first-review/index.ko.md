@@ -1,6 +1,6 @@
 ---
 title: "rcar-isp 패치에 온 첫 리뷰"
-description: "패치 두 건을 보내고 두 시간 동안 관리자와 주고받은 메일 열두 통"
+description: "패치 두 건을 보내고 다섯 시간 동안 관리자와 주고받은 메일 열두 통"
 date: 2026-12-03
 tags: [linux-media, rcar-isp, rppx1, 패치, 리뷰, git-send-email]
 cover: "img/a-thread.jpg"
@@ -9,7 +9,7 @@ toc: true
 ---
 
 12월 3일 0시에 패치 두 건을 linux-media 에 보냈다. 한 시간 뒤부터 드라이버를 쓴
-Niklas Söderlund 의 답장이 오기 시작했고, 두 시간 동안 일곱 통을 받고 다섯 통을 보냈다.
+Niklas Söderlund 의 답장이 오기 시작했고, 다섯 시간 동안 일곱 통을 받고 다섯 통을 보냈다. 그 뒤로는 자체적인 문제를 해결하는 데 시간을 써야 한다.
 수정 요청을 받고 v2 를 준비하는 것은 이번이 처음이다. 오랫동안 붙잡고 있어서 힘들었다.
 
 두 버그는 LLM(Claude)의 도움으로 찾았다. R-Car 보드가 없어 사용자 공간 모형에서만
@@ -113,6 +113,8 @@ rppx1 도 그렇게 하도록 고쳤다.
 | rppx1 사본 | 철회. 헬퍼 시리즈로 다시 만든다 |
 
 아직 아무것도 머지되지 않았다.
+
+v2 와 그 뒤는 [두 번째 리뷰](../rcar-isp-second-review/index.md) 에 이어서 적었다.
 
 ## 링크
 
