@@ -121,12 +121,13 @@ Dan whether I should wait for a v2 or base my work on v1. I am waiting for the a
 
 | Item | Status |
 |---|---|
-| rcar-isp 1/3 bounds check | v3 sent. Waiting for a reply |
-| rcar-isp 2/3 the 16-byte check in `core.c` | Got a `Reviewed-by` |
-| rcar-isp 3/3 fail when the buffer is full | v3 sent. Waiting for a reply |
+| rcar-isp 1/3 bounds check | Got a `Reviewed-by` on v3 (December 20, 20:59) |
+| rcar-isp 2/3 the 16-byte check in `core.c` | Got a `Reviewed-by` on v2 |
+| rcar-isp 3/3 fail when the buffer is full | Got a `Reviewed-by` on v3 (December 20, 23:15) |
 | rppx1 copy | Withdrawn. I have asked Dan what to base the helper series on |
 
-Nothing has been merged yet.
+On the evening of the day I sent v3, Niklas sent a `Reviewed-by` for 1/3 and 3/3. He asked
+for no changes. All three patches now have a `Reviewed-by`, and none has been merged yet.
 
 ## Links
 
